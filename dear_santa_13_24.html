@@ -371,16 +371,23 @@
 </head>
 <body>
 
-  <header>
+ <header>
     <h1>🎅 Dear Santa</h1>
     <p>Dal 13 al 24 Dicembre — Apri una casella al giorno</p>
     <div class="controls">
-      <button type="button" id="toggleEditBtn" class="btn-mode">✏️ Attiva Modalità Personalizza</button>
-      <button type="button" id="toggleLockBtn" class="btn-secondary">🔐 Blocco Date: ATTIVO</button>
+      <button type="button" id="toggleEditBtn" class="btn-mode" style="display: none;">✏️ Attiva Modalità Personalizza</button>
+      <button type="button" id="toggleLockBtn" class="btn-secondary" style="display: none;">🔐 Blocco Date: ATTIVO</button>
       <button type="button" id="closeAllBtn" class="btn-secondary">🔄 Richiudi tutte</button>
     </div>
   </header>
 
+   <script>
+    if (window.location.search.includes('admin=1')) {
+      document.getElementById('toggleEditBtn').style.display = '';
+      document.getElementById('toggleLockBtn').style.display = '';
+    }
+  </script>
+  
   <main class="calendar-grid" id="calendarGrid"></main>
 
   <div class="toast" id="toast">⏳ Non sbirciare! Potrai aprire questa casella il giorno giusto.</div>
