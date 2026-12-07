@@ -434,21 +434,80 @@
     let currentEditingDay = null;
     let toastTimeout = null;
 
-    const defaultData = {
-      13: { message: "Buon inizio conto alla rovescia! Oggi concediti una cioccolata calda extra. ☕", link1: "", link2: "", opened: false },
-      14: { message: "Consiglio del giorno: guarda il tuo film di Natale preferito stasera! 🎬", link1: "", link2: "", opened: false },
-      15: { message: "Buono valido per un massaggio o 30 minuti di relax assoluto! 💆‍♂️", link1: "", link2: "", opened: false },
-      16: { message: "Ascolta questa playlist natalizia per entrare nello spirito giusto! 🎶", link1: "", link2: "", opened: false },
-      17: { message: "Manca solo una settimana alla Vigilia! Hai già fatto tutti i regali? 🎁", link1: "", link2: "", opened: false },
-      18: { message: "Oggi si preparano biscotti allo zenzero e cannella! 🍪", link1: "", link2: "", opened: false },
-      19: { message: "Fai una passeggiata per ammirare le luci di Natale nella tua città. ✨", link1: "", link2: "", opened: false },
-      20: { message: "Un piccolo pensiero per ricordarti quanto sei speciale! ❤️", link1: "", link2: "", opened: false },
-      21: { message: "Solstizio d'Inverno: da oggi le giornate ricominciano ad allungarsi! ❄️", link1: "", link2: "", opened: false },
-      22: { message: "Buono per una colazione a letto o al bar offerta! 🥐", link1: "", link2: "", opened: false },
-      23: { message: "Domani è la Vigilia! Prepara la carta regalo e i fiocchi. 🎀", link1: "", link2: "", opened: false },
-      24: { message: "Buona Vigilia di Natale! Che sia una giornata piena di gioia e magia! 🎄🎅", link1: "", link2: "", opened: false }
+  const defaultData = {
+      13: {
+        message: "13 Dicembre — Sorpresa 1: 13-frase.mp4 · Sorpresa 2: perlificat.mp4",
+        link1: "https://onedrive.live.com/photos?redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQ3ZmcE5xSU1Lb1FhV2dzN05WeXhTekFUdE1XVGQ1VnMzTDl0MnNHNlNFSTFRP2U9UE5xN2lE&photosData=%2Fphotos%2Fshared%2F7E74B5C73BFCDABE%2521s6a937eafc22041a8a5a0b3b355cb14b3%3FdriveId%3D7E74B5C73BFCDABE",
+        link2: "https://onedrive.live.com/photos?photosData=%2Fshare%2F7E74B5C73BFCDABE%21scd0823f7faf245869ea82518669c1781%3Fithint%3Dvideo%26e%3DjH3yEd%26migratedtospo%3Dtrue&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRRDNJd2pOOHZxR1JaNm9KUmhtbkJlQkFWamVUNTZQQ19WZnlpLWREamlTT19zP2U9akgzeUVk",
+        opened: false
+      },
+      14: {
+        message: "14 Dicembre — Sorpresa 1: 14-frase.mp4 · Sorpresa 2: lista_cose_belle.pdf",
+        link1: "https://onedrive.live.com/photos?redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRRGwwRm9sUE1LUlRMSzZLcTItUU5OS0FXMlZQYVdxMExDS09yajlwdTYxLVpRP2U9aWVvZ0pZ&photosData=%2Fphotos%2Fshared%2F7E74B5C73BFCDABE%2521s255ad0e5c23c4c91b2ba2aadbe40d34a%3FdriveId%3D7E74B5C73BFCDABE",
+        link2: "https://onedrive.live.com/shared?id=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments%2Fmeeting%20dicembre%2Ffile%20da%20esportare%2Flista%5Fcose%5Fbelle%2Epdf&listurl=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments&ithint=file%2Cpdf&e=2v9yht&migratedtospo=true&parent=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments%2Fmeeting%20dicembre%2Ffile%20da%20esportare&ga=1",
+        opened: false
+      },
+      15: {
+        message: "15 Dicembre — Sorpresa 1: 15-frase.mp4 · Sorpresa 2: STAND_BY_ME.mp4",
+        link1: "https://onedrive.live.com/photos?photosData=%2Fshare%2F7E74B5C73BFCDABE%21s7fa5fa653e304cf4a0b0ce025b0adbcd%3Fithint%3Dvideo%26e%3DMboiJN%26migratedtospo%3Dtrue&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQmwtcVZfTUQ3MFRLQ3d6Z0piQ3R2TkFkOW05bWQ0Wk85WGUwcjVoMU42aGZjP2U9TWJvaUpO",
+        link2: "https://onedrive.live.com/photos?redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQVZIc0JBRmNWNVRiQzlNM0xTbXNFVUFhblo4SHFrMVBDMEZRN0gzUVh1SnBrP2U9RW1OdGVY&photosData=%2Fphotos%2Fshared%2F7E74B5C73BFCDABE%2521s40c01e15c5154d79b0bd3372d29ac114%3FdriveId%3D7E74B5C73BFCDABE",
+        opened: false
+      },
+      16: {
+        message: "16 Dicembre — Sorpresa 1: 16-frase.mp4 · Sorpresa 2: Teresa_mannino.mp4",
+        link1: "https://onedrive.live.com/photos?photosData=%2Fshare%2F7E74B5C73BFCDABE%21s826b00a546f24083b6aceaf4206b3329%3Fithint%3Dvideo%26e%3D4lxWBB%26migratedtospo%3Dtrue&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQ2xBR3VDOGthRFFMYXM2dlFnYXpNcEFSenZXWUVPcmNndXBWUm5zdUJTSGdvP2U9NGx4V0JC",
+        link2: "https://onedrive.live.com/photos?photosData=%2Fshare%2F7E74B5C73BFCDABE%21s0ba0fcb8625d4410a5be176ad3c85716%3Fithint%3Dvideo%26e%3DWt4mSV%26migratedtospo%3Dtrue&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQzRfS0FMWFdJUVJLVy1GMnJUeUZjV0FkUTdpWXVrTHU4VVNBYmdUal85a0g0P2U9V3Q0bVNW",
+        opened: false
+      },
+      17: {
+        message: "17 Dicembre — Sorpresa 1: 17-frase.mp4 · Sorpresa 2: Frida_Kahlo.mp4",
+        link1: "https://onedrive.live.com/photos?photosData=%2Fshare%2F7E74B5C73BFCDABE%21s566ca622dbf847ac8cd0b31d2d9c4d82%3Fithint%3Dvideo%26e%3Ds755K2%26migratedtospo%3Dtrue&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQWlwbXhXLU51c1I0elFzeDB0bkUyQ0FXMEl1TWs5V3dCVXozYVFrbWg3dWQ4P2U9czc1NUsy",
+        link2: "https://onedrive.live.com/photos?photosData=%2Fshare%2F7E74B5C73BFCDABE%21s7dd880e36a7d4d01a32618008a8f0a10%3Fithint%3Dvideo%26e%3DHRyObE%26migratedtospo%3Dtrue&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRRGpnTmg5ZldvQlRhTW1HQUNLandvUUFTSXhqVzJWRGd6V3pDY2R4ampON05BP2U9SFJ5T2JF",
+        opened: false
+      },
+      18: {
+        message: "18 Dicembre — Sorpresa 1: 18-frase.mp4 · Sorpresa 2: quiz.pdf",
+        link1: "https://onedrive.live.com/photos?photosData=%2Fshare%2F7E74B5C73BFCDABE%21s7dd814157305428fac15785642d717d8%3Fithint%3Dvideo%26e%3Dsrigc2%26migratedtospo%3Dtrue&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQVZGTmg5QlhPUFFxd1ZlRlpDMXhmWUFWM0t2M2EwZHpQS184VDlyNmJTSUVjP2U9c3JpZ2My",
+        link2: "https://onedrive.live.com/shared?id=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments%2Fmeeting%20dicembre%2Ffile%20da%20esportare%2Fquiz%2Epdf&listurl=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments&ithint=file%2Cpdf&e=7U1rbB&migratedtospo=true&parent=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments%2Fmeeting%20dicembre%2Ffile%20da%20esportare&ga=1",
+        opened: false
+      },
+      19: {
+        message: "19 Dicembre — Sorpresa 1: 19-frase.mp4 · Sorpresa 2: mandala.pdf",
+        link1: "https://onedrive.live.com/photos?photosData=%2Fshare%2F7E74B5C73BFCDABE%21se8c7c3448e8a41b78482aba9ed05d43f%3Fithint%3Dvideo%26e%3DVchuKs%26migratedtospo%3Dtrue&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQkV3OGZvaW82M1FZU0NxNm50QmRRX0FTQkM4OTc2OGo1Q00yRDRpTFd6RC04P2U9VmNodUtz",
+        link2: "https://onedrive.live.com/shared?id=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments%2Fmeeting%20dicembre%2Ffile%20da%20esportare%2Fmandala%2Epdf&listurl=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments&ithint=file%2Cpdf&e=naWvzS&migratedtospo=true&parent=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments%2Fmeeting%20dicembre%2Ffile%20da%20esportare&ga=1",
+        opened: false
+      },
+      20: {
+        message: "20 Dicembre — Sorpresa 1: 20-frase.mp4 · Sorpresa 2: uscita.pdf",
+        link1: "https://onedrive.live.com/photos?photosData=%2Fshare%2F7E74B5C73BFCDABE%21sdf56dc60f60b4c0cabe7ee3b5daadfac%3Fithint%3Dvideo%26e%3DiNXuNG%26migratedtospo%3Dtrue&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQmczRmJmQ19ZTVRLdm43anRkcXQtc0FWZjZ2am80MWZOR3YzWm83dU1hSTJnP2U9aU5YdU5H",
+        link2: "https://onedrive.live.com/shared?id=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments%2Fmeeting%20dicembre%2Ffile%20da%20esportare%2Fuscita%2Epdf&listurl=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments&ithint=file%2Cpdf&e=NBorPk&migratedtospo=true&parent=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments%2Fmeeting%20dicembre%2Ffile%20da%20esportare&ga=1",
+        opened: false
+      },
+      21: {
+        message: "21 Dicembre — Sorpresa 1: 21 - frase.mp4 · Sorpresa 2: tazza elogio.pdf",
+        link1: "https://onedrive.live.com/photos?photosData=%2Fshare%2F7E74B5C73BFCDABE%21s0ef48a200103431298b37a5cd0d8554c%3Fithint%3Dvideo%26e%3DHdEHzD%26migratedtospo%3Dtrue&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQWdpdlFPQXdFU1E1aXplbHpRMkZWTUFmMm1WS3J3QzB6WktRcDlDRmR5ZVFZP2U9SGRFSHpE",
+        link2: "https://onedrive.live.com/shared?id=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments%2Fmeeting%20dicembre%2Ffile%20da%20esportare%2Ftazza%20elogio%2Epdf&listurl=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments&ithint=file%2Cpdf&e=XwTnJC&migratedtospo=true&parent=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments%2Fmeeting%20dicembre%2Ffile%20da%20esportare&ga=1",
+        opened: false
+      },
+      22: {
+        message: "22 Dicembre — Sorpresa 1: 22-frase.mp4 · Sorpresa 2: Big_Fish.mp4",
+        link1: "https://onedrive.live.com/photos?redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQUI1cU5HNWsxQlNLdmQxekRZMFlJeUFXbDZiYlUwX0RMX2pKeTQ3WVNBa3kwP2U9U1NwRXZC&photosData=%2Fphotos%2Fshared%2F7E74B5C73BFCDABE%2521s46a3e6014de64841abddd730d8d18232%3FdriveId%3D7E74B5C73BFCDABE",
+        link2: "https://onedrive.live.com/photos?photosData=%2Fshare%2F7E74B5C73BFCDABE%21s0d479c61f6ae408d948c408a4e76f7b3%3Fithint%3Dvideo%26e%3D5504p5%26migratedtospo%3Dtrue&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQmhuRWNOcnZhTlFKU01RSXBPZHZlekFmLUE0SWVLb2pDdlZfNmhpNC1sM1VVP2U9NTUwNHA1",
+        opened: false
+      },
+      23: {
+        message: "23 Dicembre — Sorpresa 1: 23-frase.mp4 · Sorpresa 2: just_dance.mp4",
+        link1: "https://onedrive.live.com/photos?redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQkVMckxqeHVsN1E0MFRWVmVDY09aVUFRNHlZczRSbU9nZTBfTFJNcE5fX3hZP2U9bGYwcG5y&photosData=%2Fphotos%2Fshared%2F7E74B5C73BFCDABE%2521se3b22e44e9c6437b8d1355578270e654%3FdriveId%3D7E74B5C73BFCDABE",
+        link2: "https://onedrive.live.com/photos?photosData=%2Fshare%2F7E74B5C73BFCDABE%21s2897147f9cc246ada6f0f92881677f08%3Fithint%3Dvideo%26e%3D0GehQ2%26migratedtospo%3Dtrue&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQl9GSmNvd3B5dFJxYnctU2lCWjM4SUFRdkxqaThINWxTRnVFUFdSOHJVd2hjP2U9MEdlaFEy",
+        opened: false
+      },
+      24: {
+        message: "24 Dicembre — Sorpresa 1: 24-frase.mp4 · Sorpresa 2: buon_Natale.pdf",
+        link1: "https://onedrive.live.com/photos?photosData=%2Fshare%2F7E74B5C73BFCDABE%21s28391527a8c54f0582670f0bb75518bc%3Fithint%3Dvideo%26e%3DuOfg2H%26migratedtospo%3Dtrue&redeem=aHR0cHM6Ly8xZHJ2Lm1zL3YvYy83ZTc0YjVjNzNiZmNkYWJlL0lRQW5GVGtveGFnRlQ0Sm5Ed3UzVlJpOEFXb3RJdmZHMUxYcHMtcjMyUVNTY2ZvP2U9dU9mZzJI",
+        link2: "https://onedrive.live.com/shared?id=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments%2Fmeeting%20dicembre%2Ffile%20da%20esportare%2Fbuon_Natale%2Epdf&listurl=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments&ithint=file%2Cpdf&e=j6n1Yj&migratedtospo=true&parent=%2Fpersonal%2F7e74b5c73bfcdabe%2FDocuments%2Fmeeting%20dicembre%2Ffile%20da%20esportare&ga=1",
+        opened: false
+      }
     };
-
     let saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     let calendarData = saved || defaultData;
 
