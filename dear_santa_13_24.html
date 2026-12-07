@@ -507,7 +507,7 @@
     const toast = document.getElementById('toast');
 
     function isDayLocked(day) {
-      if (isEditMode || !isDateLockActive) return false;
+      return false;
 
       const today = new Date();
       const currentMonth = today.getMonth();
