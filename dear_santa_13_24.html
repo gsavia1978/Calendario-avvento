@@ -508,16 +508,7 @@
 
     function isDayLocked(day) {
       return false;
-
-      const today = new Date();
-      const currentMonth = today.getMonth();
-      const currentDay = today.getDate();
-
-      if (currentMonth < 11) return true;
-      if (currentMonth === 11 && currentDay < day) return true;
-
-      return false;
-    }
+      }
 
     function showToast(text) {
       toast.textContent = text;
